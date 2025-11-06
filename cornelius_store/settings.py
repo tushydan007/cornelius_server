@@ -223,6 +223,7 @@ LOGGING = {
             "maxBytes": 1024 * 1024 * 5,  # 5 MB
             "backupCount": 5,
             "formatter": "verbose",
+            "delay": True,  # Delay file opening until first log message (helps with Windows file locking)
         },
     },
     "root": {

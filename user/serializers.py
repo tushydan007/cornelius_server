@@ -12,11 +12,15 @@ class UserSerializer(BaseUserSerializer):
 
     customer = serializers.SerializerMethodField()
     full_name = serializers.SerializerMethodField()
+    is_staff = serializers.BooleanField(read_only=True)
+    is_superuser = serializers.BooleanField(read_only=True)
 
     class Meta(BaseUserSerializer.Meta):
         fields = BaseUserSerializer.Meta.fields + (
             "customer",
             "full_name",
+            "is_staff",
+            "is_superuser",
         )
 
     def get_customer(self, obj):

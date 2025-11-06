@@ -120,13 +120,7 @@ class ProductImage(models.Model):
         verbose_name = "Product Image"
         verbose_name_plural = "Product Images"
         ordering = ["order", "created_at"]
-        constraints = [
-            models.UniqueConstraint(
-                fields=["product"],
-                condition=models.Q(is_primary=True),
-                name="unique_primary_image_per_product",
-            )
-        ]
+        
 
     def __str__(self):
         return f"Image for {self.product.name}"
@@ -237,6 +231,7 @@ class Cart(models.Model):
         db_table = "cart"
         verbose_name = "Cart"
         verbose_name_plural = "Carts"
+        
         ordering = ["-created_at"]
 
     def __str__(self):
